@@ -44,6 +44,24 @@ const pekerjaanNonFormal = [
 const dusunList = ['Dusun A', 'Dusun B', 'Dusun C', 'Dusun D', 'Dusun E'];
 
 /**
+ * FUNGSI UNTUK MEMBUAT DATA LOKASI
+ */
+const seedLokasi = async () => {
+  console.log('Membuat data lokasi...');
+  await Lokasi.deleteMany({});
+
+  const lokasiData = {
+    nama_lokasi: 'Kantor Wali Nagari Tanjuang Gadang',
+    deskripsi: 'Kecamatan Lareh Sago Halaban, Kabupaten Lima Puluh Kota.',
+    lat: -0.3043671,
+    lng: 100.7397252,
+  };
+
+  await Lokasi.create(lokasiData);
+  console.log('✅ Data lokasi berhasil diisi!');
+};
+
+/**
  * FUNGSI UNTUK MEMBUAT DATA KEPENDUDUKAN
  */
 const seedPenduduk = async (total) => {
@@ -184,6 +202,7 @@ const runAllSeeders = async () => {
   try {
     await connectDB();
     await seedPenduduk(5127); // Tentukan jumlah penduduk yang ingin dibuat
+    await seedLokasi();
     await seedAnggaran();
   } catch (error) {
     console.error(`❌ Gagal menjalankan proses seeder: ${error.message}`);
