@@ -5,6 +5,7 @@ const mongoose = require('mongoose');
 const { faker } = require('@faker-js/faker/locale/id_ID');
 const Penduduk = require('../models/Penduduk');
 const Anggaran = require('../models/Anggaran');
+const Lokasi = require('../models/Lokasi');
 const connectDB = require('../config/db');
 
 // --- KONFIGURASI UNTUK REALISME DATA ---
